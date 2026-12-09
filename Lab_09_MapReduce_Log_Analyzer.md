@@ -28,15 +28,15 @@ Build a MapReduce pipeline that counts request paths and status classes from web
 Follow one log line through every phase.
 
 - In `Lab9_Record_Trace.md` or PDF, trace `GET /search 200` through parsing, map, partition, shuffle, and reduce. List both emitted pairs: `path:/search` and `status:2xx`, each with count 1.
-- For three reducers, calculate each pair's partition with the supplied `Partition` function and show the grouped reducer input.
-- State the final counts for those keys in the supplied data file. Explain why `bad record` is rejected rather than mapped.
+- For three reducers, calculate each pair's partition with the included `Partition` function and show the grouped reducer input.
+- State the final counts for those keys in the included data file. Explain why `bad record` is rejected rather than mapped.
 
 ## Part B Pipeline (45 points)
 
 Implement deterministic map and reduce tasks.
 
 - Complete `MapTask` to emit two stable keys per valid `METHOD PATH STATUS` record and count rejected records. Preserve input order in the emitted pairs.
-- Complete `Reduce` to sum counts by key and `Coordinator.Commit` to accept a task ID only once. The supplied coordinator partitions intermediate keys; explain why every occurrence of a key reaches the same reducer.
+- Complete `Reduce` to sum counts by key and `Coordinator.Commit` to accept a task ID only once. The included coordinator partitions intermediate keys; explain why every occurrence of a key reaches the same reducer.
 - Run `go run ./cmd/analyzer data/access.log`. Its CLI compares output to the independent sequential baseline and prints final keys in sorted order.
 
 ## Part C Retry and skew (30 points)
